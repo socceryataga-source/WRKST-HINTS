@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hint</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      color: #222;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .box {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0 0;
+    }
+    li {
+      font-size: 1.3rem;
+      margin: 10px 0;
+      padding: 10px;
+      background: #eef5ff;
+      border-radius: 10px;
+    }
+    .note {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Hint</h1>
+    <p>必要なら、次の語を使って考えてみましょう。</p>
+    <ul id="hintList"></ul>
+    <p class="note">※このヒントは先生が設定した選択肢です。</p>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const options = params.get("options");
+
+    const hintList = document.getElementById("hintList");
+
+    if (options) {
+      const words = options.split(",");
+      words.forEach(word => {
+        const li = document.createElement("li");
+        li.textContent = word.trim();
+        hintList.appendChild(li);
+      });
+    } else {
+      hintList.innerHTML = "<li>ヒントが設定されていません。</li>";
+    }
+  </script>
+</body>
+</html>
